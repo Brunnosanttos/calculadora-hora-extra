@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Salário com Horas Extras</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💼 Simulador de Salário</h1>
+            <p>Calcule seu salário líquido com horas extras e descontos</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Coluna de Entrada -->
+            <div class="panel input-panel">
+                <section class="card">
+                    <h2>📝 Dados Base</h2>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="salario-base">Salário Bruto Mensal (R$)</label>
+                            <input type="number" id="salario-base" placeholder="Ex: 3000" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label for="valor-ticket">Valor do Ticket (R$)</label>
+                            <input type="number" id="valor-ticket" placeholder="Ex: 500" step="0.01">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="carga-semanal">Carga Semanal (h)</label>
+                            <input type="number" id="carga-semanal" value="40" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="horas-extras">Horas Extras no Mês</label>
+                            <input type="number" id="horas-extras" value="0" step="0.5">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="percentual-extra">Adicional Extra (%)</label>
+                            <input type="number" id="percentual-extra" value="50" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="percentual-dsr">DSR sobre Extras (%)</label>
+                            <input type="number" id="percentual-dsr" value="20" step="1"> <!-- Usando 20% como padrão comum para DSR (1/5) ou o usuario pode colocar 25 -->
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>📈 Ganhos Personalizados</h2>
+                    <div class="discount-inputs">
+                        <input type="text" id="ganho-nome" placeholder="Nome (Ex: Ticket, Bônus)">
+                        <input type="number" id="ganho-valor" placeholder="Valor (R$)" step="0.01">
+                        <button type="button" id="btn-add-ganho" class="btn btn-secondary">➕ Adicionar</button>
+                    </div>
+                    <ul id="lista-ganhos" class="discount-list">
+                        <!-- Ganhos adicionados aparecerão aqui -->
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>✂️ Descontos Personalizados</h2>
+                    <div class="discount-inputs">
+                        <input type="text" id="desc-nome" placeholder="Nome (Ex: Academia)">
+                        <input type="number" id="desc-valor" placeholder="Valor (R$)" step="0.01">
+                        <button type="button" id="btn-add-desc" class="btn btn-secondary">➕ Adicionar</button>
+                    </div>
+                    <ul id="lista-descontos" class="discount-list">
+                        <!-- Descontos adicionados aparecerão aqui -->
+                    </ul>
+                </section>
+                
+            </div>
+
+            <!-- Coluna de Resultados -->
+            <div class="panel result-panel">
+                <section class="card results-card">
+                    <h2>💰 Resumo do Mês</h2>
+                    
+                    <div class="result-group gains">
+                        <h3>Ganhos</h3>
+                        <div class="result-item base-gain">
+                            <span>💼 Salário Base</span>
+                            <span id="res-salario-base">R$ 0,00</span>
+                        </div>
+                        <div class="result-item extra-gain" id="container-valor-extra">
+                            <span>⏱️ Valor Horas Extras</span>
+                            <span id="res-valor-extra">R$ 0,00</span>
+                        </div>
+                        <div class="result-item extra-gain" id="container-valor-dsr">
+                            <span>📅 DSR sobre Extras</span>
+                            <span id="res-valor-dsr">R$ 0,00</span>
+                        </div>
+                        <div id="res-custom-gains">
+                            <!-- Ganhos customizados aqui -->
+                        </div>
+                        <div class="result-item extra-gain" id="container-total-extras" style="border-top: 1px solid var(--border-color); margin-top: 0.5rem; font-weight: 600;">
+                            <span>Total de Extras e Ganhos</span>
+                            <span id="res-total-extras">R$ 0,00</span>
+                        </div>
+                        <div class="result-item total-gross">
+                            <strong>Total Bruto</strong>
+                            <strong id="res-total-bruto">R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="result-group discounts">
+                        <h3>Descontos</h3>
+                        <div class="result-item default-discount">
+                            <span>🏛️ INSS (<span id="res-inss-percent">0</span>% efetivo)</span>
+                            <span id="res-inss-valor">- R$ 0,00</span>
+                        </div>
+                        <div class="result-item default-discount" id="container-desc-ticket" style="display: none;">
+                            <span>🎫 Desconto Ticket (10%)</span>
+                            <span id="res-ticket-valor">- R$ 0,00</span>
+                        </div>
+                        <div id="res-custom-discounts">
+                            <!-- Descontos customizados aqui -->
+                        </div>
+                        <div class="result-item total-discount">
+                            <strong>Total Descontos</strong>
+                            <strong id="res-total-descontos">- R$ 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="final-result">
+                        <h3>💵 Salário Líquido Final</h3>
+                        <div class="net-salary" id="res-salario-liquido">R$ 0,00</div>
+                    </div>
+                </section>
+
+                <section class="card insights-card" id="container-insights">
+                    <h2>💡 Insights Extras</h2>
+                    <div class="insight-item">
+                        <span>Impacto das Horas Extras na Renda:</span>
+                        <strong id="insight-percent-extra" class="highlight-gain">0%</strong>
+                    </div>
+                    <div class="insight-item">
+                        <span>Aumento do INSS devido às Extras:</span>
+                        <strong id="insight-inss-extra" class="highlight-loss">R$ 0,00</strong>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
